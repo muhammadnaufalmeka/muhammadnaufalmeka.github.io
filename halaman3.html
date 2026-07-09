@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman 3</title>
+    <link rel="stylesheet" href="gamabr.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: url('3.png') no-repeat center/cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        h1 {
+            color: rgb(23, 2, 2);
+            margin-bottom: 60px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Pilih Yang Mana?</h1>
+
+        <div class="images-container">
+            <!-- GAMBAR A - YANG BESAR -->
+            <div>
+                <div class="gambar-a" onclick="pilihA()">
+                    <img src="gambara.jpeg" alt="Gambar A">
+                </div>
+                <div class="label">Gambar A</div>
+            </div>
+
+            <!-- GAMBAR B - YANG KECIL -->
+            <div>
+                <div class="gambar-b" onclick="pilihB()">
+                    <img src="gamabrb.jpeg" alt="Gambar B">
+                </div>
+                <div class="label">Gambar B</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function pilihA() {
+            window.location.href = 'halaman4.html';
+        }
+
+        function pilihB() {
+            window.location.href = 'halaman5.html';
+        }
+    </script>
+</body>
+</html>

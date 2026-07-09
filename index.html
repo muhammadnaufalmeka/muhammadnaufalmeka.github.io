@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman Utama</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* UBAH BACKGROUND DI SINI */
+            background:url('1.png') no-repeat center/cover;
+            /* Atau bisa juga pakai:
+               background: url('gambar.jpg') no-repeat center/cover;
+               background-color: #1a1a1a;
+            */
+            
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+        }
+
+        h1 {
+            color: rgb(23, 2, 2);
+            margin-bottom: 50px;
+            font-size: 3em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .button-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-start {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .btn-start:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+
+        .btn-exit {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .btn-exit:hover {
+            background-color: #da190b;
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Selamat Datang!!</h1>
+        
+        <div class="button-container">
+            <button class="btn-start" onclick="mulai()">START</button>
+            <button class="btn-exit" onclick="keluar()">EXIT</button>
+        </div>
+    </div>
+
+    <script>
+        function mulai() {
+            // Ganti 'halaman2.html' dengan nama file halaman kedua kamu
+            window.location.href = 'halaman2.html';
+        }
+
+        function keluar() {
+            // Untuk menutup tab/window
+            window.close();
+            // Atau jika window.close() tidak berfungsi, bisa pakai:
+            // window.location.href = 'about:blank';
+        }
+    </script>
+</body>
+</html>

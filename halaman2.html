@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Halaman 2</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: url('2.png') no-repeat center/cover;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: rgb(20, 12, 10);
+            margin-bottom: 40px;
+            font-size: 2.5em;
+        }
+
+        .pertanyaan {
+            font-size: 1.3em;
+            color: #333;
+            margin-bottom: 50px;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            position: relative;
+            height: 80px;
+        }
+
+        button {
+            padding:40px 40px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-iya {
+            background-color: #4CAF50;
+            color: white;
+            position: relative;
+            top: 50;
+            right: -100px;
+        }
+
+        .btn-iya:hover {
+            background-color: #45a049;
+            transform: scale(1.05);
+        }
+
+        .btn-tidak {
+            background-color: #f44336;
+            color: white;
+            position: absolute;
+            top: 50;
+            right: 200px;
+           
+        }
+
+        .btn-tidak:hover {
+            background-color: #da190b;
+            
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Do You Love Me??</h1>
+        
+        <div class="pertanyaan">
+            <p>SAYANG APA ENGGAA?</p>
+        </div>
+
+        <div class="button-container">
+            <button class="btn-iya" onclick="lanjut()">IYA</button>
+            <button class="btn-tidak" id="btnTidak" onclick="tidak()">TIDAK</button>
+        </div>
+    </div>
+
+    <script>
+        let clickCount = 0;
+        const maxClicks = 8; // Tombol hilang setelah 8 kali klik
+
+        function tidak() {
+            clickCount++;
+            const btnTidak = document.getElementById('btnTidak');
+
+            // Kurangi ukuran
+            let currentSize = 1.2 - (clickCount * 0.12);
+            if (currentSize < 0.2) {
+                currentSize = 0.2;
+            }
+
+            // Pindahkan ke posisi random
+            const randomX = Math.random() * 600 - 100; // -150 sampai 150
+            const randomY = Math.random() * 600 -400; // -600 sampai 400
+
+            btnTidak.style.transform = `translate(${randomX}px, ${randomY}px) scale(${currentSize})`;
+
+            // Jika sudah cukup klik, hilangkan tombolnya
+            if (clickCount >= maxClicks) {
+                setTimeout(() => {
+                    btnTidak.style.opacity = '0';
+                    btnTidak.style.pointerEvents = 'none'; // Tidak bisa diklik lagi
+                }, 300);
+            }
+        }
+
+        function lanjut() {
+            // Ganti 'halaman3.html' dengan nama file halaman 3 kamu
+            window.location.href = 'halaman3.html';
+        }
+    </script>
+</body>
+</html>
